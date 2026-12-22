@@ -1,0 +1,37 @@
+.cover{
+  padding-top:var(--nav-h);overflow:hidden;
+  background-color:#fff3c0;
+  background-image:linear-gradient(#754c2010 1px,transparent 1px),linear-gradient(90deg,#754c2010 1px,transparent 1px);
+  background-size:29px 29px
+}
+.kicker{display:flex;gap:10px;align-items:center;font:600 clamp(11px,1vw,14px) var(--font-display);text-transform:uppercase;letter-spacing:.15em}
+.kicker span{font-size:2em;line-height:1;color:#b54523}
+.tape,.tape div,.tape span{display:flex;align-items:center}
+.tape{background:var(--ink);color:#fff3c0;height:60px;overflow:hidden}
+.tape div{flex:none;animation:runningTape 36s linear infinite}
+.tape span{white-space:nowrap;font:italic 400 clamp(23px,2.1vw,36px) var(--font-serif)}
+.tape b{font:22px var(--font-body);margin:0 3vw;color:#ffcf48}
+.tape:hover div{animation-play-state:paused}
+@keyframes runningTape{to{transform:translateX(-100%)}}
+.front{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(30px,6vh,64px);min-height:clamp(500px,calc(100svh - var(--nav-h) - 60px),980px);padding:42px 0 60px;background:radial-gradient(ellipse,#fff3c0bd,transparent 80%)}
+.front h1{margin:0;width:min(63vw,79svh,820px)}
+.signature{display:block;width:100%;overflow:visible;fill:currentColor}
+.letters,.signature text,.coverActions{animation:rise .85s var(--ease-expo) both}
+.signature text{animation-delay:.35s}
+.orbit{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:1;animation:trace 1.6s .18s both var(--ease-expo)}
+.twinkle{transform-origin:416px 33px;animation:shine 4s ease-in-out infinite}
+.coverActions{display:flex;align-items:center;gap:clamp(20px,2.4vw,36px);animation-delay:.52s}
+.coverActions button{display:flex;gap:10px;align-items:center;font-weight:600;font-size:clamp(14px,1.12vw,18px);transition:.25s}
+.coverActions button:first-child{background:var(--ink);color:#fff3c0;padding:1em 1.65em;border-radius:60px}
+.coverActions button:last-child{border-bottom:1px solid;padding:6px 0}
+.coverActions button:hover{transform:translateY(-3px)}
+.coverActions button:first-child:hover{background:var(--accent)}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes shine{50%{transform:rotate(90deg) scale(.8)}}
+@media(max-width:767px){
+.front{min-height:clamp(400px,72svh,680px);gap:42px}
+.front h1{width:min(88vw,65svh)}
+.tape{height:48px}.tape b{margin:0 22px}
+.coverActions button{gap:6px}.coverActions button:first-child{padding:14px 17px}
+}

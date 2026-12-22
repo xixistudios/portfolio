@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+scripts/_raw_images/
+*.log
+*.tsbuildinfo
+
+review/
+.env
+.env.*
+screenshots/
+docs/
+scripts/verify-site.mjs

@@ -1,0 +1,10 @@
+#stories{background:#fff3c0;padding:clamp(48px,6vw,90px) 0 clamp(36px,4vw,65px)}
+#stories h2{margin:14px 0 15px;letter-spacing:-.055em}
+.storyShelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.3vw;padding:28px 12px}
+.storyShelf button{aspect-ratio:9/16;background:#fffdf4;padding:6px;box-shadow:0 8px 18px #48290f2e;transform:rotate(-3deg);transition:.35s var(--ease-expo);cursor:zoom-in}
+.storyShelf button:nth-child(even){transform:rotate(3deg) translateY(-7px)}
+.storyShelf button:is(:hover,:focus-visible){transform:rotate(0) translateY(-10px) scale(1.05);z-index:1}
+.driveLink{display:flex;align-items:center;gap:6px;width:fit-content;margin:32px auto 0;border-bottom:1px solid;padding:6px 0;font:500 16px var(--font-body)}
+.driveLink:hover{color:var(--accent)}
+@media(max-width:900px){.storyShelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 16px}}
+@media(max-width:540px){.storyShelf{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:14px;margin:0 calc(-1 * var(--gutter));padding:26px 20px}.storyShelf button{flex:none;width:54vw;scroll-snap-align:start}}

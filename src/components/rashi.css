@@ -1,0 +1,32 @@
+.rashiFeature{display:grid;grid-template-columns:30% 65%;gap:5%;align-items:center;padding-block:clamp(52px,6.8vw,105px)}
+.rashiText h2{margin:18px 0;letter-spacing:-.055em}
+.rashiText em{display:inline-block;position:relative}
+.rashiText em:after{content:'';position:absolute;bottom:-.06em;left:0;width:100%;height:.08em;border-top:3px solid #c84c23;border-radius:50%;transform:rotate(-3deg)}
+.rashiText p{margin:26px 0 22px;font-size:clamp(16px,1.28vw,20px);line-height:1.5;color:var(--ink-muted);max-width:36ch}
+.rashiText a{display:inline-flex;align-items:center;gap:10px;font-weight:500;padding-bottom:4px;border-bottom:1px solid}
+.rashiText a:hover{color:var(--accent)}
+.rashiFilms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.25vw,22px)}
+.rashiFilms button{text-align:left;align-self:start}
+.rashiFrame{display:block;position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--bg-sand)}
+.rashiFrame img{width:100%;height:100%;object-fit:cover;transition:transform .65s var(--ease-expo)}
+.rashiPlay,.rashiTime{position:absolute;bottom:12px;border-radius:40px}
+.rashiPlay{left:12px;width:43px;height:43px;display:grid;place-items:center;padding-left:2px;background:#fff3c0;transition:.25s}
+.rashiTime{right:10px;background:#241712cf;color:white;font-size:12px;padding:4px 9px}
+.rashiFilms button:hover img{transform:scale(1.045)}
+.rashiFilms button:hover .rashiPlay{background:var(--ink);color:#fff3c0}
+.rashiFilms strong{display:block;font:700 clamp(16px,1.48vw,23px)/1.1 var(--font-display);letter-spacing:-.045em;margin:14px 0 6px}
+.rashiFilms small{font-weight:500;color:var(--ink-muted)}
+.rashiFeature.compact{border-top:1px solid var(--rule-light);margin-top:48px}
+@media(max-width:950px){
+.rashiFeature{grid-template-columns:100%;gap:28px}
+.rashiText p{max-width:58ch;margin:16px 0}
+.rashiText h2{margin:12px 0 0}
+}
+@media(max-width:560px){
+.rashiFilms{gap:8px}
+.rashiFilms strong{font-size:clamp(13px,3.9vw,17px);margin:10px 0 5px}
+.rashiFilms small{font-size:11px}
+.rashiPlay{width:30px;height:30px;bottom:6px;left:5px}
+.rashiPlay svg{width:13px}
+.rashiTime{font-size:10px;padding:3px 5px;right:4px;bottom:7px}
+}

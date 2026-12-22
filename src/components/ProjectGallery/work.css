@@ -1,0 +1,22 @@
+.work,.services{padding-block:clamp(54px,7vw,110px)}
+.workHeading,.workHeading a,.caseTitle{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.workHeading{margin:16px 0 3vw;flex-wrap:wrap;row-gap:18px}
+.work h2,.services h2{margin:0;letter-spacing:-.055em}
+.workHeading a,.moreCases{border-bottom:1px solid;padding:4px 0;font-weight:500}
+.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 1.6vw}
+.caseCover{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--bg-sand)}
+.caseCover a{display:block;height:100%}
+.caseCover img{transition:transform .55s var(--ease-expo)}
+.caseCover:hover img{transform:scale(1.06)}
+.caseCover button{position:absolute;bottom:12px;right:12px;background:#fff3c0;border-radius:100%;height:44px;width:44px;display:grid;place-items:center}
+.caseCover button:hover{color:#fff3c0;background:var(--ink)}
+.caseTitle{margin-top:14px;font:700 clamp(18px,1.9vw,30px)/1.07 var(--font-display);letter-spacing:-.045em}
+.caseTitle svg{flex:none}
+.cases p{font-size:14px;margin:8px 0 0;color:var(--ink-muted)}
+.moreCases{display:block;margin:38px auto 0;border-radius:40px;padding:13px 25px;border:1px solid}
+.moreCases:hover{background:var(--ink);color:var(--bg-paper)}
+@media(max-width:850px){
+.cases{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+.workHeading{margin-bottom:26px}.caseTitle svg{width:16px}.caseCover button{width:38px;height:38px;bottom:7px;right:7px}
+.cases p,.workHeading a{font-size:13px}
+}

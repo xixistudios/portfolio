@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xixistudios.github.io/portfolio/sitemap.xml

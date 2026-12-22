@@ -1,0 +1,26 @@
+.services{background:#fff3c0}
+.services h2{margin:14px 0 70px}
+.folder{display:grid;grid-template-columns:34% 1fr;gap:3vw}
+.files{display:flex;flex-direction:column}
+.files button{display:flex;align-items:center;gap:1.1vw;text-align:left;border-bottom:1px solid #39231b33;font:500 clamp(16px,1.5vw,23px) var(--font-display);letter-spacing:-.03em;padding:16px 1vw;flex:1}
+.files small{font:12px monospace;letter-spacing:0}
+.files button[aria-pressed=true],.files button:hover{background:var(--ink);color:#fff3c0;border-radius:4px 20px 4px 4px}
+.files svg{margin-left:auto;flex:none}
+#file,.tabName{background:#fffbeb}
+#file{position:relative;border-radius:0 16px 8px 8px;box-shadow:0 2px 10px #39231b14,6px 8px #edce74;display:grid}
+.tabName{position:absolute;bottom:100%;left:0;font:600 12px monospace;letter-spacing:.1em;padding:14px 38px 4px 22px;border-radius:10px 32px 0 0}
+.sheet{display:grid;grid-template-columns:55% 38%;gap:7%;align-items:center;padding:6%;animation:openFile .35s ease-out}
+.sheet h3{margin:0;font:italic 400 clamp(36px,4vw,65px)/.98 var(--font-serif);letter-spacing:-.025em}
+.sheet p{line-height:1.45;font-size:clamp(15px,1.25vw,20px)}
+.sheet small{font-size:13px;color:var(--ink-muted)}
+.sheet a{display:flex;width:fit-content;align-items:center;gap:10px;margin-top:22px;border-bottom:1px solid;padding-bottom:4px;font-weight:600}
+.sample{position:relative;background:white;padding:6px 6px 20px;transform:rotate(6deg);box-shadow:0 4px 12px #39231b33;aspect-ratio:2/3}
+.sample:after{content:'';position:absolute;top:-3%;left:23%;width:54%;height:10%;transform:rotate(-11deg);background:#eccf84ac}
+@keyframes openFile{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:760px){
+.services h2{margin-bottom:24px}
+.folder{grid-template-columns:1fr;gap:54px}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.files button{font-size:14px;gap:7px;padding:10px 7px}.files svg{display:none}.files small{font-size:10px}
+.sheet{min-height:320px}.sheet h3{font-size:32px}.sheet p{font-size:14px}.sheet small{font-size:12px}
+}

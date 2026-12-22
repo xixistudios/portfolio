@@ -1,0 +1,32 @@
+:root {
+  /* Core Palette */
+  --bg-paper: #fff9e5;
+  --bg-sand: #fff0b4;
+  --bg-dark: #39231b;
+  --ink: #39231b;
+  --ink-muted: #695244;
+  --ink-light: #fff9e5;
+  --ink-light-muted: #d6c5a5;
+  --accent: #b0401e;
+
+  /* Hairlines */
+  --rule-light: rgba(22, 22, 22, 0.14);
+  --rule-dark: rgba(245, 243, 237, 0.16);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-dramatic: cubic-bezier(0.76, 0, 0.24, 1);
+  --t-micro: 220ms;
+  --t-hover: 360ms;
+  --t-reveal: 700ms;
+
+  /* Layout */
+  --gutter: clamp(1rem, 5vw, 5rem);
+  --nav-h: 82px;
+  --max-w: 1480px;
+}
