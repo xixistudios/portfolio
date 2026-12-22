@@ -5,7 +5,14 @@ import react from '@vitejs/plugin-react';
 
 // Ship the first screen and responsive images in HTML so users can see them while React loads.
 const base = '/portfolio/';
-const template = await readFile('dist/index.html', 'utf8');
+let template = await readFile('dist/index.html', 'utf8');
+// The single compressed stylesheet is ~11 KB. Avoid a second network round trip
+// blocking paint on Pages. Vite has already prefixed font URLs with the base.
+for (const [tag, href] of template.matchAll(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g)) {
+  if (!href.startsWith(base + 'assets/')) continue;
+  const css = await readFile('dist/' + href.slice(base.length), 'utf8');
+  template = template.replace(tag, () => '<style>' + css + '</style>');
+}
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const temp = await mkdtemp('.pages-');
 try {
