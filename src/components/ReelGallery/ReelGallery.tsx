@@ -11,10 +11,34 @@ import {
 } from 'lucide-react';
 import { REELS } from '../../data/reels';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useNearScreen } from '../../hooks/useNearScreen';
 import { useStudio } from '../../hooks/useStudio';
 import { assetUrl } from '../../utils/assetUrl';
 import styles from './ReelGallery.module.css';
 
+
+function Poster({index, near, active, thumb = false}: {
+  index: number; near: boolean; active: boolean; thumb?: boolean;
+}) {
+  const reel = REELS[index];
+  const stem = '/media/compact/cover-' + Number(reel.number);
+  if (thumb) {
+    return <picture><img className={styles.thumbImg} alt="" fetchPriority="low"
+      src={near ? assetUrl(stem+'-mini.webp') : undefined}/></picture>;
+  }
+  return (
+    <picture>
+      {near && <source type="image/avif" srcSet={assetUrl(stem+'.avif')}/>}
+      <img
+        className={styles.posterImg}
+        src={near ? assetUrl(reel.posterSrc) : undefined}
+        alt={reel.title}
+        fetchPriority={active ? 'auto' : 'low'}
+        decoding="async"
+      />
+    </picture>
+  );
+}
 
 type GalleryMode = 'stage' | 'filmstrip';
 
@@ -27,7 +51,7 @@ function getWrappedOffset(idx: number, activeIdx: number, total: number): number
 }
 
 export const ReelGallery: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
+  const [sectionRef, nearGallery] = useNearScreen<HTMLElement>(425);
   const trackRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const reducedMotion = useReducedMotion();
@@ -373,18 +397,14 @@ export const ReelGallery: React.FC = () => {
                           : `Focus ${reel.title} (${reel.client})`
                       }
                     >
-                      <img
-                        className={styles.posterImg}
-                        src={assetUrl(reel.posterSrc)}
-                        alt={`${reel.title} — ${reel.client}`}
-                        loading="eager"
-                        decoding="async"
-                      />
+                      <Poster index={idx} near={nearGallery && isVisibleArc} active={isActive} />
                       <video
+                        onPlaying={e => e.currentTarget.classList.add(styles.previewVidVisible)}
+                        onEmptied={e => e.currentTarget.classList.remove(styles.previewVidVisible)}
                         ref={(el) => {
                           videoRefs.current[idx] = el;
                         }}
-                        className={`${styles.previewVid} ${isActive ? styles.previewVidVisible : ''}`}
+                        className={styles.previewVid}
                         src={activeSrc ? assetUrl(activeSrc) : undefined}
                         muted={!isActive || !stageUnmuted}
                         loop
@@ -499,13 +519,7 @@ export const ReelGallery: React.FC = () => {
                       className={`${styles.thumbItem} ${active ? styles.thumbItemActive : ''}`}
                       onClick={() => selectReel(idx)}
                     >
-                      <img
-                        className={styles.thumbImg}
-                        src={assetUrl(reel.posterSrc)}
-                        alt=""
-                        loading="eager"
-                        decoding="async"
-                      />
+                      <Poster index={idx} near={nearGallery} active={active} thumb />
                       <span className={styles.thumbMeta}>
                         <span className={styles.thumbNum}>{reel.number}</span>
                         <span className={styles.thumbClient}>{reel.client}</span>
@@ -549,14 +563,10 @@ export const ReelGallery: React.FC = () => {
                   onMouseLeave={() => setCursorState('drag')}
                   aria-label={`Play ${reel.title} (${reel.client})`}
                 >
-                  <img
-                    className={styles.posterImg}
-                    src={assetUrl(reel.posterSrc)}
-                    alt={`${reel.title} — ${reel.client}`}
-                    loading="eager"
-                    decoding="async"
-                  />
+                  <Poster index={idx} near={nearGallery} active={isActive} />
                   <video
+                    onPlaying={e => e.currentTarget.classList.add(styles.previewVidVisible)}
+                    onEmptied={e => e.currentTarget.classList.remove(styles.previewVidVisible)}
                     ref={(el) => {
                       videoRefs.current[idx] = el;
                     }}

@@ -562,10 +562,7 @@
   background-color: #222;
 }
 
-.cardActive .previewVid,
-.posterWrap:hover .previewVid {
-  opacity: 1;
-}
+.thumbItem picture { display: contents; }
 
 .playIndicator {
   position: absolute;

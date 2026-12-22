@@ -20,7 +20,11 @@ export function RashiFeature({compact=false}:{compact?:boolean}){
       {RASHI_SERIES.map(reel=>
         <button key={reel.id} onClick={()=>openReel(reel.id)} aria-label={'Play '+reel.title}>
           <span className="rashiFrame">
-            <img src={assetUrl(reel.posterSrc)} alt="" loading="lazy"/>
+            <picture>
+              <source type="image/avif" sizes="(max-width:950px) 29vw, 19vw"
+                srcSet={[240,360,540].map(w=>assetUrl('/media/compact/'+reel.id+'-'+w+'.avif')+' '+w+'w').join(', ')}/>
+              <img src={assetUrl(reel.posterSrc)} alt="" loading="lazy" decoding="async" width="540" height="960"/>
+            </picture>
             <span className="rashiPlay"><Play size={17} fill="currentColor"/></span>
             <span className="rashiTime">{reel.duration}</span>
           </span>

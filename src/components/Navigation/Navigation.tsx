@@ -36,7 +36,7 @@ export const Navigation: React.FC = () => {
       <header className={styles.nav}>
         <div className={styles.inner}>
           <Link to="/" onClick={() => window.scrollTo({top:0})} className={styles.brand} aria-label="XIXI Studios Home">
-            <img src={import.meta.env.BASE_URL + "logo.png"} alt="XIXI Studio" />
+            <img src={import.meta.env.BASE_URL + "media/compact/logo.webp"} alt="XIXI Studio" />
           </Link>
 
           <nav className={styles.links} aria-label="Primary">

@@ -3,11 +3,13 @@ import { BTS_FRAMES, ONE_SHOOT_OUTPUTS, PROCESS_STEPS } from '../../data/studio'
 import { assetUrl } from '../../utils/assetUrl';
 import { ResponsiveImage } from '../ResponsiveImage';
 import {useReducedMotion} from '../../hooks/useReducedMotion';
+import {useNearScreen} from '../../hooks/useNearScreen';
 import {useStudio} from '../../hooks/useStudio';
 import styles from './Studio.module.css';
 
 export const Studio: React.FC = () => {
   const [sliceIdx, setSliceIdx] = useState(0);
+  const [stageRef,nearStage]=useNearScreen<HTMLDivElement>();
   const preview=useRef<HTMLVideoElement>(null);
   const reduced=useReducedMotion();
   const {activeReel}=useStudio();
@@ -59,13 +61,13 @@ export const Studio: React.FC = () => {
           </div>
 
           <div className={styles.stage} role="tabpanel">
-            <div className={styles.stageMedia}>
+            <div ref={stageRef} className={styles.stageMedia}>
               {currentSlice.isVideo && currentSlice.videoSrc ? (
                 <video
                   key={currentSlice.id}
                   className={styles.stageMediaVideo}
                   src={assetUrl(currentSlice.videoSrc)}
-                  poster={currentSlice.posterSrc ? assetUrl(currentSlice.posterSrc) : undefined}
+                  poster={nearStage && currentSlice.posterSrc ? assetUrl(currentSlice.posterSrc) : undefined}
                   ref={preview}
                   controls
                   preload="none"

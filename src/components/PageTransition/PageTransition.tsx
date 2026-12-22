@@ -8,7 +8,10 @@ export const PageTransition: React.FC = () => {
   const reducedMotion = useReducedMotion();
   const [active, setActive] = useState(false);
 
+  const previous = React.useRef(location.pathname);
   useEffect(() => {
+    if (previous.current === location.pathname) return;
+    previous.current = location.pathname;
     if (reducedMotion) return;
     setActive(true);
     const id = window.setTimeout(() => setActive(false), 320);

@@ -15,7 +15,7 @@ import { ProjectPage } from './pages/Project/Project';
 import { Archive } from './pages/Archive/Archive';
 import { NotFound } from './pages/NotFound/NotFound';
 
-const AppShell: React.FC = () => {
+export const AppShell: React.FC = () => {
   const reducedMotion = useReducedMotion();
   const isDesktop = useMediaQuery('(min-width: 900px)');
 

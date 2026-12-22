@@ -128,7 +128,7 @@ function original(index:number, title:string, client:string, category:string, du
     id:'original-'+index, number:String(index).padStart(2,'0'), title, client, category,
     duration, aspect:'9:16', projectSlug,
     videoSrc:film?.videoSrc ?? root+'reel-'+index+'.mp4',
-    previewSrc:film?.previewSrc ?? root+'preview-'+index+'.mp4',
+    previewSrc:'/media/compact/preview-'+index+'.mp4',
     posterSrc:root+'cover-'+index+'.jpg',
   };
 }

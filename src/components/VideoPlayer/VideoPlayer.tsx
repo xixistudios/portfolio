@@ -16,6 +16,12 @@ import { useStudio } from '../../hooks/useStudio';
 import { assetUrl } from '../../utils/assetUrl';
 import styles from './VideoPlayer.module.css';
 
+function posterCopy(path: string, size: 'mini' | 'player') {
+  if (size === 'player' && path.includes('/original/')) return assetUrl(path);
+  const name = path.substring(path.lastIndexOf('/') + 1).split('.')[0];
+  return assetUrl('/media/compact/' + name + '-' + size + '.webp');
+}
+
 function formatTime(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '0:00';
   const mins = Math.floor(sec / 60);
@@ -153,7 +159,7 @@ export const VideoPlayer: React.FC = () => {
             ref={videoRef}
             className={styles.video}
             src={assetUrl(activeReel.videoSrc)}
-            poster={assetUrl(activeReel.posterSrc)}
+            poster={posterCopy(activeReel.posterSrc, 'player')}
             playsInline
             muted={muted}
             loop={playlist!==RASHI_SERIES}
@@ -237,7 +243,7 @@ export const VideoPlayer: React.FC = () => {
                 className={`${styles.dockBtn} ${isCurrent ? styles.dockBtnActive : ''}`}
                 onClick={() => openReel(reel.id)}
               >
-                <img className={styles.miniPoster} alt="" src={assetUrl(reel.posterSrc)}/>
+                <img className={styles.miniPoster} alt="" loading="lazy" fetchPriority="low" src={posterCopy(reel.posterSrc, 'mini')}/>
                 <span className={styles.dockNum}>{reel.number}</span>
                 <span>{playlist===RASHI_SERIES ? reel.title : reel.client}</span>
               </button>

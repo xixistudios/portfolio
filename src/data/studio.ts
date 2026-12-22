@@ -20,7 +20,7 @@ export const ONE_SHOOT_OUTPUTS: DeliverableSlice[] = [
     alt: 'FCK-3 denim corset look from hero reel',
     isVideo: true,
     videoSrc: '/media/previews/fck3-preview.mp4',
-    posterSrc: '/media/posters/fck3.webp',
+    posterSrc: '/media/compact/studio.webp',
   },
   {
     id: 'look-stills',
